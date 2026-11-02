@@ -1,0 +1,18 @@
+id,nombre,ciudad,comuna,region,zona,lat,lon,anio_apertura,anio_marca_mallplaza,nota
+vespucio,Mallplaza Vespucio,Santiago,La Florida,Metropolitana,Santiago,-33.51755,-70.59837,1990,1990,Primer mall de la cadena
+oeste,Mallplaza Oeste,Santiago,Cerrillos,Metropolitana,Santiago,-33.51784,-70.71737,1994,1994,Límite Cerrillos/Maipú/Lo Espejo
+trebol,Mallplaza Trébol,Gran Concepción,Talcahuano,Biobío,Regiones,-36.79150,-73.06830,1995,1995,Primer Mall Plaza fuera de Santiago
+tobalaba,Mallplaza Tobalaba,Santiago,Puente Alto,Metropolitana,Santiago,-33.56930,-70.55749,1998,1998,
+laserena,Mallplaza La Serena,La Serena,La Serena,Coquimbo,Regiones,-29.91278,-71.25824,1998,1998,
+iquique,Mallplaza Iquique,Iquique,Iquique,Tarapacá,Regiones,-20.23298,-70.14283,1999,2015,Abrió como Mall Las Américas (1999); Mallplaza desde 2013-2015
+calama,Mallplaza Calama,Calama,Calama,Antofagasta,Regiones,-22.44986,-68.92142,2002,2011,Abrió como Mall Calama (2002); Mallplaza desde 2008-2011
+losangeles,Mallplaza Los Ángeles,Los Ángeles,Los Ángeles,Biobío,Regiones,-37.46806,-72.35308,2003,2003,Ex terrenos del Liceo Industrial
+norte,Mallplaza Norte,Santiago,Huechuraba,Metropolitana,Santiago,-33.36590,-70.67870,2003,2003,
+antofagasta,Mallplaza Antofagasta,Antofagasta,Antofagasta,Antofagasta,Regiones,-23.64514,-70.40402,2006,2006,Recuperó 11 ha de borde costero
+alameda,Mallplaza Alameda,Santiago,Estación Central,Metropolitana,Santiago,-33.45296,-70.68221,2008,2008,
+sur,Mallplaza Sur,Santiago,San Bernardo,Metropolitana,Santiago,-33.63217,-70.70841,2008,2008,
+biobio,Mallplaza Premium Outlets Concepción,Gran Concepción,Concepción,Biobío,Regiones,-36.83050,-73.06350,2012,2012,Ex Mirador Biobío; hoy outlet
+egana,Mallplaza Egaña,Santiago,La Reina,Metropolitana,Santiago,-33.45230,-70.56960,2013,2013,Límite La Reina/Ñuñoa/Peñalolén
+copiapo,Mallplaza Copiapó,Copiapó,Copiapó,Atacama,Regiones,-27.36922,-70.33939,2014,2014,
+losdominicos,Mallplaza Los Dominicos,Santiago,Las Condes,Metropolitana,Santiago,-33.41520,-70.54080,2017,2017,
+arica,Mallplaza Arica,Arica,Arica,Arica y Parinacota,Regiones,-18.46975,-70.30910,2018,2018,Primer mall de Arica

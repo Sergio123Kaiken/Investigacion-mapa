@@ -1,0 +1,122 @@
+{
+ "ismt_barrio|todos": {
+  "rho": -0.12,
+  "p": 0.645,
+  "n": 17
+ },
+ "ismt_barrio|regiones": {
+  "rho": 0.32,
+  "p": 0.408,
+  "n": 9
+ },
+ "ismt_barrio|santiago": {
+  "rho": -0.18,
+  "p": 0.674,
+  "n": 8
+ },
+ "ismt_dif|todos": {
+  "rho": 0.36,
+  "p": 0.151,
+  "n": 17
+ },
+ "ismt_dif|regiones": {
+  "rho": 0.17,
+  "p": 0.676,
+  "n": 9
+ },
+ "ismt_dif|santiago": {
+  "rho": 0.5,
+  "p": 0.199,
+  "n": 8
+ },
+ "abc1c2_barrio_pct|todos": {
+  "rho": 0.1,
+  "p": 0.708,
+  "n": 17
+ },
+ "abc1c2_barrio_pct|regiones": {
+  "rho": 0.23,
+  "p": 0.55,
+  "n": 9
+ },
+ "abc1c2_barrio_pct|santiago": {
+  "rho": -0.23,
+  "p": 0.588,
+  "n": 8
+ },
+ "abc1c2_dif_pp|todos": {
+  "rho": 0.3,
+  "p": 0.249,
+  "n": 17
+ },
+ "abc1c2_dif_pp|regiones": {
+  "rho": 0.05,
+  "p": 0.91,
+  "n": 9
+ },
+ "abc1c2_dif_pp|santiago": {
+  "rho": 0.44,
+  "p": 0.265,
+  "n": 8
+ },
+ "did_pp|todos": {
+  "rho": 0.0,
+  "p": 0.992,
+  "n": 15
+ },
+ "did_pp|regiones": {
+  "rho": -0.31,
+  "p": 0.461,
+  "n": 8
+ },
+ "did_pp|santiago": {
+  "rho": 0.2,
+  "p": 0.666,
+  "n": 7
+ },
+ "did_pp_anual|todos": {
+  "rho": 0.04,
+  "p": 0.889,
+  "n": 15
+ },
+ "did_pp_anual|regiones": {
+  "rho": -0.31,
+  "p": 0.461,
+  "n": 8
+ },
+ "did_pp_anual|santiago": {
+  "rho": 0.36,
+  "p": 0.425,
+  "n": 7
+ },
+ "puntaje_visual|todos": {
+  "rho": -0.27,
+  "p": 0.293,
+  "n": 17
+ },
+ "puntaje_visual|regiones": {
+  "rho": 0.09,
+  "p": 1.0,
+  "n": 9
+ },
+ "puntaje_visual|santiago": {
+  "rho": -0.52,
+  "p": 0.19,
+  "n": 8
+ },
+ "cambio_visual_2014_2026|todos": {
+  "rho": 0.04,
+  "p": 0.881,
+  "n": 17
+ },
+ "cambio_visual_2014_2026|regiones": {
+  "rho": 0.27,
+  "p": 0.576,
+  "n": 9
+ },
+ "cambio_visual_2014_2026|santiago": {
+  "rho": -0.17,
+  "p": 0.877,
+  "n": 8
+ }
+}
