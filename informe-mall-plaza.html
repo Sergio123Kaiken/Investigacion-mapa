@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+.sitenav{max-width:1040px;margin:0 auto;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+.sitenav a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--ring)}.sitenav a[aria-current]{color:var(--ink);font-weight:500;border-bottom-width:2px}</style>
+<title>Mall Plaza y sus barrios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: informe de una columna tipo carta topografica; tabla y graficos al ancho del texto, galeria en grilla de 2. */
+:root {
+  --paper: #f6f7f5;
+  --panel: #ffffff;
+  --ink: #18242a;
+  --ink-2: #4b5a60;
+  --ink-3: #6e7b80;
+  --rule: #d9dedc;
+  --ring: #b8860b;          /* ocre del circulo de 1 km de las imagenes */
+  --ring-soft: #f3e8c8;
+  --s-reg: #eb6834;         /* serie Regiones */
+  --s-stg: #2a78d6;         /* serie Santiago */
+  --pos: #1f7a4d;
+  --neg: #b23a3a;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --f-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #151a1c; --panel: #1d2427; --ink: #e8ecea; --ink-2: #b7c1c3; --ink-3: #8c9799; --rule: #2f383b;
+  --ring: #e0b54a; --ring-soft: #3a3220; --s-reg: #d95926; --s-stg: #3987e5; --pos: #5cc28f; --neg: #e57373; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #151a1c; --panel: #1d2427; --ink: #e8ecea; --ink-2: #b7c1c3; --ink-3: #8c9799; --rule: #2f383b;
+  --ring: #e0b54a; --ring-soft: #3a3220; --s-reg: #d95926; --s-stg: #3987e5; --pos: #5cc28f; --neg: #e57373; color-scheme: dark }
+
+body { background: var(--paper); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 72px; display: grid; gap: 56px; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; }
+h2 { font-size: 1.55rem; font-weight: 700; }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--f-data); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.stack { display: grid; gap: 14px; }
+.stack-lg { display: grid; gap: 22px; }
+.lede { font-size: 1.2rem; color: var(--ink-2); max-width: 62ch; }
+.mono { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+a { color: inherit; text-decoration-color: var(--ring); text-underline-offset: 3px; }
+
+header.top { display: grid; gap: 18px; padding-bottom: 28px; border-bottom: 2px solid var(--ink); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--f-data); font-size: 0.82rem; color: var(--ink-2); }
+
+.verdict { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px; background: var(--panel);
+  border: 1px solid var(--rule); border-left: 6px solid var(--ring); border-radius: 4px; }
+.verdict .answer { font-family: var(--f-display); font-size: 1.45rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+.findings { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.finding { display: grid; gap: 6px; align-content: start; }
+.finding .num { font-family: var(--f-data); font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.finding p { font-size: 0.95rem; color: var(--ink-2); }
+
+.chart-block { display: grid; gap: 12px; }
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 20px; }
+.legend { display: flex; gap: 16px; font-family: var(--f-data); font-size: 0.8rem; color: var(--ink-2); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart { position: relative; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 6px 4px; overflow-x: auto; }
+.chart svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.chart text { font-family: var(--f-data); fill: var(--ink-3); font-size: 11px; }
+.chart .lbl { fill: var(--ink-2); font-size: 11px; }
+.chart .axis-title { fill: var(--ink-2); font-size: 11.5px; }
+.grid-line { stroke: var(--rule); stroke-width: 1; }
+.zero-line { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.pt { stroke: var(--panel); stroke-width: 2; cursor: pointer; }
+.pt.reg { fill: var(--s-reg); } .pt.stg { fill: var(--s-stg); }
+.pt.na { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.pt:hover, .pt:focus { stroke: var(--ink); outline: none; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-family: var(--f-data);
+  font-size: 0.78rem; line-height: 1.4; padding: 8px 10px; border-radius: 4px; max-width: 260px; z-index: 3; }
+.chart-note { font-size: 0.9rem; color: var(--ink-2); max-width: 75ch; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; min-width: 900px; }
+th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-data); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-3); background: var(--panel); position: sticky; top: 0; }
+td.n, th.n { text-align: right; font-family: var(--f-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sep td { background: var(--ring-soft); font-family: var(--f-display); font-weight: 700; font-size: 0.85rem; }
+.pos { color: var(--pos); } .neg { color: var(--neg); }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.dot.reg { background: var(--s-reg); } .dot.stg { background: var(--s-stg); border-radius: 1px; }
+
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.group { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+.group dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 0.9rem; }
+.group dt { color: var(--ink-2); } .group dd { margin: 0; font-family: var(--f-data); font-variant-numeric: tabular-nums; text-align: right; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { font-family: var(--f-data); font-size: 0.82rem; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--panel); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.filters button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); gap: 22px; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 1410 / 700; object-fit: cover; background: var(--rule); }
+.card .body { padding: 14px 16px 16px; display: grid; gap: 10px; align-content: start; }
+.card .title-row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.card .year { font-family: var(--f-data); font-size: 0.85rem; color: var(--ink-2); white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-family: var(--f-data); font-size: 0.72rem; padding: 3px 8px; border-radius: 3px; border: 1px solid var(--rule); color: var(--ink-2); }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 0.86rem; }
+.kv span:nth-child(even) { font-family: var(--f-data); font-variant-numeric: tabular-nums; text-align: right; }
+.kv span:nth-child(odd) { color: var(--ink-2); }
+.card p.obs { font-size: 0.92rem; }
+.score { letter-spacing: 2px; color: var(--ring); font-family: var(--f-data); }
+
+.method { display: grid; gap: 18px; }
+.method ol, .method ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 75ch; }
+.src { font-size: 0.88rem; color: var(--ink-2); }
+footer { border-top: 1px solid var(--rule); padding-top: 18px; font-size: 0.85rem; color: var(--ink-3); }
+@media (max-width: 560px) { body { font-size: 16px; } .verdict { padding: 18px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+</head>
+<body>
+<nav class="sitenav" aria-label="Informes"><a href="index.html">Inicio</a><a href="informe-mall-plaza.html" aria-current="page">Los 17 Mall Plaza</a><a href="informe-concepcion.html">Profundización: Concepción</a></nav>
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Investigación urbana · Chile · noviembre 2026</span>
+    <h1>¿Los Mall Plaza mejoran su barrio?</h1>
+    <p class="lede">Revisamos los 17 Mall Plaza que operan en Chile (no existen 30), con foco en los 9 de regiones. Para cada uno comparamos su entorno inmediato (300 m a 1 km) con el resto de la ciudad cercana (1,5 a 3 km) y lo cruzamos con los años que lleva abierto.</p>
+    <div class="meta-row"><span>17 malls · 9 en regiones · 8 en Santiago</span><span>Apertura 1990–2018</span><span>Censo 2017 · GHSL 1975–2020 · imágenes Esri 2014 y 2026</span></div>
+  </header>
+
+  <section class="verdict" aria-labelledby="v-title">
+    <span class="eyebrow" id="v-title">Respuesta corta</span>
+    <p class="answer">No encontramos evidencia de que los Mall Plaza con más años tengan, en general, mejores barrios. En regiones no aparece ningún patrón por antigüedad.</p>
+    <div class="findings">
+      <div class="finding"><span class="num">+7,0 pp</span><p>Ventaja de hogares ABC1+C2 del barrio sobre su ciudad en los 6 malls de los 90. En los abiertos después de 2001 la ventaja es cero. La diferencia viene de Santiago y no es estadísticamente sólida (correlación con los años: ρ = +0,30, p = 0,25, n = 17).</p></div>
+      <div class="finding"><span class="num">ρ = +0,05</span><p>Correlación entre años de funcionamiento y nivel socioeconómico relativo del barrio en los 9 malls de regiones: prácticamente nula.</p></div>
+      <div class="finding"><span class="num">7 de 9</span><p>malls regionales se instalaron en el centro de la ciudad o junto a él. Se sumaron a barrios que ya existían y no los transformaron.</p></div>
+      <div class="finding"><span class="num">Egaña y Los Dominicos</span><p>Los malls más nuevos tienen los mejores entornos porque se ubicaron en barrios que ya eran de altos ingresos. La ubicación pesa más que los años.</p></div>
+    </div>
+  </section>
+
+  <section class="stack-lg" aria-labelledby="c1">
+    <div class="stack prose">
+      <span class="eyebrow">Prueba 1 · nivel socioeconómico hoy</span>
+      <h2 id="c1">¿Los barrios de los malls más antiguos son más acomodados que su ciudad?</h2>
+      <p>Si el mall potenciara su barrio, los que llevan más años deberían mostrar una ventaja socioeconómica mayor frente a su propia ciudad. Medimos la diferencia en el porcentaje de hogares ABC1 y C2 (Censo 2017, Observatorio de Ciudades UC) entre el barrio y la ciudad cercana.</p>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Ventaja ABC1+C2 del barrio sobre su ciudad, por años de funcionamiento</h3>
+        <div class="legend" aria-hidden="true"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--s-reg)"/></svg>Regiones</span><span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" rx="1" fill="var(--s-stg)"/></svg>Santiago</span></div>
+      </div>
+      <div class="chart" id="chart-ses" role="img" aria-label="Gráfico de dispersión: años de funcionamiento contra ventaja ABC1+C2 del barrio en puntos porcentuales. Los datos están en la tabla de los 17 malls."></div>
+      <p class="chart-note">Cada punto es un mall. Sobre la línea punteada, el barrio tiene más hogares ABC1+C2 que su ciudad cercana. Los malls de los 90 en Santiago (Vespucio, Oeste) están arriba, pero Tobalaba, de la misma época, está abajo. En regiones los puntos se reparten sin orden: Antofagasta, abierto en 2006, tiene la mayor ventaja por estar junto al centro y al borde costero.</p>
+    </div>
+  </section>
+
+  <section class="stack-lg" aria-labelledby="c2">
+    <div class="stack prose">
+      <span class="eyebrow">Prueba 2 · cambio en el tiempo</span>
+      <h2 id="c2">¿El barrio se construyó más rápido que su ciudad después de la apertura?</h2>
+      <p>Una foto de 2017 no distingue entre "el mall mejoró el barrio" y "el mall eligió un buen barrio". Por eso usamos la serie satelital GHSL de la Comisión Europea (1975–2020) y medimos cuánto aumentó la superficie construida del barrio, menos lo que aumentó en la ciudad cercana, desde la última medición antes de la apertura hasta 2020.</p>
+    </div>
+    <div class="chart-block">
+      <div class="chart-head">
+        <h3>Construcción adicional del barrio frente a su ciudad desde la apertura (puntos porcentuales de suelo)</h3>
+        <div class="legend" aria-hidden="true"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--s-reg)"/></svg>Regiones</span><span><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" rx="1" fill="var(--s-stg)"/></svg>Santiago</span><span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="var(--ink-3)" stroke-dasharray="2 2"/></svg>Muy reciente</span></div>
+      </div>
+      <div class="chart" id="chart-did" role="img" aria-label="Gráfico de dispersión: años de funcionamiento contra construcción adicional del barrio en puntos porcentuales. Los datos están en la tabla de los 17 malls."></div>
+      <p class="chart-note">Los barrios que más crecieron por sobre su ciudad están en la periferia de Santiago (Tobalaba, Oeste, Norte, Sur) e Iquique. Pero en Tobalaba e Iquique el barrio ya crecía más rápido que la ciudad en los 10 años previos a la apertura, y en Oeste y Sur buena parte de lo nuevo son bodegas. Ajustado por los años transcurridos, no hay relación entre antigüedad y crecimiento extra (ρ = +0,04, p = 0,89, n = 15). Arica y Los Dominicos abrieron demasiado cerca de 2020 para medirlos con esta fuente.</p>
+    </div>
+  </section>
+
+  <section class="stack-lg" aria-labelledby="g-title">
+    <div class="stack prose">
+      <span class="eyebrow">Resumen por generación</span>
+      <h2 id="g-title">Antiguos, intermedios y recientes</h2>
+    </div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section class="stack-lg" aria-labelledby="t-title">
+    <div class="stack prose">
+      <span class="eyebrow">Datos</span>
+      <h2 id="t-title">Los 17 Mall Plaza de Chile</h2>
+      <p>Barrio: anillo de 300 m a 1 km alrededor del mall (se excluye el propio mall). Ciudad cercana: anillo de 1,5 a 3 km. La lectura visual es nuestra evaluación de 1 a 5 de la imagen satelital actual.</p>
+    </div>
+    <div class="table-wrap"><table id="tabla"></table></div>
+  </section>
+
+  <section class="stack-lg" aria-labelledby="gal-title">
+    <div class="stack prose">
+      <span class="eyebrow">Imágenes satelitales</span>
+      <h2 id="gal-title">El entorno de cada mall, 2014 y hoy</h2>
+      <p>A la izquierda, el archivo histórico de Esri (publicado en febrero de 2014; la toma puede ser algo anterior). A la derecha, la imagen actual. El círculo marca 1 km alrededor del mall.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar galería">
+      <button type="button" id="f-reg" data-f="Regiones" aria-pressed="true">Regiones (9)</button>
+      <button type="button" id="f-stg" data-f="Santiago" aria-pressed="false">Santiago (8)</button>
+      <button type="button" id="f-all" data-f="todos" aria-pressed="false">Todos (17)</button>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section class="method" aria-labelledby="m-title">
+    <span class="eyebrow">Método y límites</span>
+    <h2 id="m-title">Cómo se hizo y qué no puede afirmar</h2>
+    <ol class="prose">
+      <li><strong>Listado y fechas.</strong> Los 17 centros de Mallplaza en Chile y sus fechas de apertura según la ficha de la cadena en Wikipedia. Iquique y Calama abrieron con otro nombre (Mall Las Américas en 1999 y Mall Calama en 2002) y se usa esa fecha, porque el edificio es el que actúa sobre el barrio.</li>
+      <li><strong>Imágenes.</strong> Esri World Imagery (actual) y Esri Wayback (2014), zoom 16, unos 2,8 km de lado. Google Maps no permite descargar imágenes sin una clave de pago; Esri es la alternativa equivalente.</li>
+      <li><strong>Nivel socioeconómico.</strong> Índice Socio-Material Territorial (ISMT) y grupos socioeconómicos por zona censal urbana, Censo 2017, publicado por el Observatorio de Ciudades UC. Se promedia por superficie dentro de cada anillo.</li>
+      <li><strong>Crecimiento urbano.</strong> GHSL R2023A (Centro Común de Investigación, Comisión Europea), superficie construida cada 5 años, celdas de unos 90 m. Las zonas de mar o río se descuentan con la máscara de agua de Sentinel-2.</li>
+      <li><strong>Lectura visual.</strong> Puntaje de 1 a 5 asignado por el analista a partir de la imagen actual: consolidación, calidad aparente de la vivienda, arborización, presencia de bodegas, eriazos o terrenos agrícolas.</li>
+    </ol>
+    <ul class="prose">
+      <li>Son 17 casos. Con tan pocos, solo un efecto grande sería estadísticamente detectable; los valores p salen de pruebas de permutación sobre la correlación de Spearman.</li>
+      <li>El Censo 2017 es una sola foto. No permite ver cómo cambió el nivel socioeconómico de cada barrio antes y después de la apertura.</li>
+      <li>GHSL interpola entre años con imagen Landsat y es poco sensible a cambios posteriores a 2015, y en las ciudades del norte subestima lo construido en los años 70 y 80.</li>
+      <li>No pudimos usar precios de suelo o de viviendas: la consulta al Visor Inmobiliario de Propiteq respondió que la suscripción no está activa. Con esos datos se podría repetir la prueba 2 con valores de mercado.</li>
+      <li>La lectura visual es subjetiva y la hizo una sola persona; sirve para describir, no para probar.</li>
+    </ul>
+  </section>
+
+  <footer class="stack">
+    <p class="src">Fuentes: Wikipedia (Mallplaza) · OpenStreetMap/Nominatim (ubicaciones) · Esri World Imagery y Wayback · Observatorio de Ciudades UC, ISMT Censo 2017 · JRC-CE, GHSL R2023A · Copernicus Sentinel-2 L2A vía Earth Search. Datos y scripts en el repositorio Investigacion-mapa.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"id": "trebol", "nombre": "Mallplaza Trébol", "ciudad": "Gran Concepción", "comuna": "Talcahuano", "zona": "Regiones", "anio": 1995, "anios": 31, "nota": "Primer Mall Plaza fuera de Santiago", "emplazamiento": "Periferia en expansión", "observacion_visual": "Polo comercial y de servicios (homecenter, hipermercados, hoteles, clínicas) entre autopistas, un humedal y el aeropuerto. Al oriente, Lomas de San Andrés sumó torres residenciales entre 2014 y 2026.", "puntaje_visual": 3, "abc1c2_barrio_pct": 37.1844, "abc1c2_control_pct": 34.6416, "abc1c2_dif_pp": 2.5428, "ismt_barrio": 0.6497, "ismt_control": 0.6233, "ismt_dif": 0.0264, "did_pp": -3.6257, "did_previo_pp": -0.0532}, {"id": "laserena", "nombre": "Mallplaza La Serena", "ciudad": "La Serena", "comuna": "La Serena", "zona": "Regiones", "anio": 1998, "anios": 28, "nota": "", "emplazamiento": "Borde del área urbana", "observacion_visual": "Al oriente, barrio consolidado de densidad media. Al poniente de la Ruta 5 siguen existiendo parcelas agrícolas. Aparecen condominios y edificios nuevos hacia el norponiente.", "puntaje_visual": 3, "abc1c2_barrio_pct": 36.8296, "abc1c2_control_pct": 37.4179, "abc1c2_dif_pp": -0.5883, "ismt_barrio": 0.6708, "ismt_control": 0.6684, "ismt_dif": 0.0024, "did_pp": 0.8924, "did_previo_pp": 0.9993}, {"id": "iquique", "nombre": "Mallplaza Iquique", "ciudad": "Iquique", "comuna": "Iquique", "zona": "Regiones", "anio": 1999, "anios": 27, "nota": "Abrió como Mall Las Américas (1999); Mallplaza desde 2013-2015", "emplazamiento": "Pericentral costero", "observacion_visual": "Trama urbana densa a 600 m de la playa Cavancha, con fuerte verticalización del borde costero entre 2014 y 2026, impulsada sobre todo por la costa.", "puntaje_visual": 4, "abc1c2_barrio_pct": 44.0504, "abc1c2_control_pct": 33.4828, "abc1c2_dif_pp": 10.5676, "ismt_barrio": 0.6769, "ismt_control": 0.6463, "ismt_dif": 0.0306, "did_pp": 10.909, "did_previo_pp": 4.9637}, {"id": "calama", "nombre": "Mallplaza Calama", "ciudad": "Calama", "comuna": "Calama", "zona": "Regiones", "anio": 2002, "anios": 24, "nota": "Abrió como Mall Calama (2002); Mallplaza desde 2008-2011", "emplazamiento": "Pericentral", "observacion_visual": "Ciudad de baja altura con muchos sitios eriazos alrededor del mall en 2014 que se han ido ocupando con comercio y equipamiento. Sin arborización; un gran eriazo sigue al poniente.", "puntaje_visual": 2, "abc1c2_barrio_pct": 38.7547, "abc1c2_control_pct": 42.4194, "abc1c2_dif_pp": -3.6647, "ismt_barrio": 0.6189, "ismt_control": 0.6293, "ismt_dif": -0.0104, "did_pp": -1.205, "did_previo_pp": 3.5164}, {"id": "losangeles", "nombre": "Mallplaza Los Ángeles", "ciudad": "Los Ángeles", "comuna": "Los Ángeles", "zona": "Regiones", "anio": 2003, "anios": 23, "nota": "Ex terrenos del Liceo Industrial", "emplazamiento": "Centro histórico", "observacion_visual": "Está en pleno centro, a pasos de la Plaza de Armas. El entorno ya era el centro de la ciudad antes del mall. Algunos edificios nuevos de altura media.", "puntaje_visual": 3, "abc1c2_barrio_pct": 21.1929, "abc1c2_control_pct": 25.7868, "abc1c2_dif_pp": -4.5939, "ismt_barrio": 0.5643, "ismt_control": 0.586, "ismt_dif": -0.0217, "did_pp": -1.5952, "did_previo_pp": -2.8893}, {"id": "antofagasta", "nombre": "Mallplaza Antofagasta", "ciudad": "Antofagasta", "comuna": "Antofagasta", "zona": "Regiones", "anio": 2006, "anios": 20, "nota": "Recuperó 11 ha de borde costero", "emplazamiento": "Centro y borde costero", "observacion_visual": "Construido sobre borde costero recuperado junto al centro. La mitad del radio es mar y puerto. Centro denso al oriente con pocos cambios visibles desde 2014.", "puntaje_visual": 3, "abc1c2_barrio_pct": 64.2257, "abc1c2_control_pct": 36.983, "abc1c2_dif_pp": 27.2427, "ismt_barrio": 0.7057, "ismt_control": 0.6119, "ismt_dif": 0.0938, "did_pp": 1.6543, "did_previo_pp": 1.1994}, {"id": "biobio", "nombre": "Mallplaza Premium Outlets Concepción", "ciudad": "Gran Concepción", "comuna": "Concepción", "zona": "Regiones", "anio": 2012, "anios": 14, "nota": "Ex Mirador Biobío; hoy outlet", "emplazamiento": "Centro", "observacion_visual": "Borde del centro de Concepción junto al río Biobío. Algunos eriazos de 2014 se ocuparon y aparecen torres nuevas. El mall fue reconvertido en outlet.", "puntaje_visual": 3, "abc1c2_barrio_pct": 33.0407, "abc1c2_control_pct": 43.4178, "abc1c2_dif_pp": -10.3771, "ismt_barrio": 0.6136, "ismt_control": 0.6616, "ismt_dif": -0.048, "did_pp": -0.028, "did_previo_pp": -0.5087}, {"id": "copiapo", "nombre": "Mallplaza Copiapó", "ciudad": "Copiapó", "comuna": "Copiapó", "zona": "Regiones", "anio": 2014, "anios": 12, "nota": "", "emplazamiento": "Centro", "observacion_visual": "Junto al centro y al río Copiapó, al pie de los cerros. El cambio visible entre 2014 y 2026 es sobre todo el propio mall y sus puentes.", "puntaje_visual": 3, "abc1c2_barrio_pct": 37.3519, "abc1c2_control_pct": 32.8989, "abc1c2_dif_pp": 4.453, "ismt_barrio": 0.6257, "ismt_control": 0.6111, "ismt_dif": 0.0146, "did_pp": 1.0368, "did_previo_pp": 1.3519}, {"id": "arica", "nombre": "Mallplaza Arica", "ciudad": "Arica", "comuna": "Arica", "zona": "Regiones", "anio": 2018, "anios": 8, "nota": "Primer mall de Arica", "emplazamiento": "Pericentral costero", "observacion_visual": "Junto a la playa Chinchorro y la costanera; en 2014 el terreno estaba vacío. Barrio de densidad media sin grandes transformaciones aparte del propio mall.", "puntaje_visual": 3, "abc1c2_barrio_pct": 31.2106, "abc1c2_control_pct": 29.1306, "abc1c2_dif_pp": 2.08, "ismt_barrio": 0.6415, "ismt_control": 0.6303, "ismt_dif": 0.0112, "did_pp": -0.3887, "did_previo_pp": -0.6823}, {"id": "vespucio", "nombre": "Mallplaza Vespucio", "ciudad": "Santiago", "comuna": "La Florida", "zona": "Santiago", "anio": 1990, "anios": 36, "nota": "Primer mall de la cadena", "emplazamiento": "Periferia en 1990; hoy subcentro", "observacion_visual": "Tejido urbano totalmente consolidado, con torres de departamentos junto al mall y al Metro (líneas 4 y 5) y comercio, clínicas y servicios alrededor. Hoy funciona como subcentro del sector suroriente.", "puntaje_visual": 4, "abc1c2_barrio_pct": 44.5098, "abc1c2_control_pct": 29.5566, "abc1c2_dif_pp": 14.9532, "ismt_barrio": 0.6249, "ismt_control": 0.561, "ismt_dif": 0.0639, "did_pp": -1.193, "did_previo_pp": -0.1982}, {"id": "oeste", "nombre": "Mallplaza Oeste", "ciudad": "Santiago", "comuna": "Cerrillos", "zona": "Santiago", "anio": 1994, "anios": 32, "nota": "Límite Cerrillos/Maipú/Lo Espejo", "emplazamiento": "Periferia en expansión", "observacion_visual": "Predominan bodegas y parques industriales. A 30 años de la apertura todavía quedan grandes paños agrícolas y eriazos dentro del radio de 1 km. Vivienda económica al nororiente. Lo nuevo desde 2014 son más bodegas e IKEA.", "puntaje_visual": 2, "abc1c2_barrio_pct": 41.0517, "abc1c2_control_pct": 14.0763, "abc1c2_dif_pp": 26.9754, "ismt_barrio": 0.621, "ismt_control": 0.4976, "ismt_dif": 0.1234, "did_pp": 6.4839, "did_previo_pp": -0.1422}, {"id": "tobalaba", "nombre": "Mallplaza Tobalaba", "ciudad": "Santiago", "comuna": "Puente Alto", "zona": "Santiago", "anio": 1998, "anios": 28, "nota": "", "emplazamiento": "Periferia en expansión", "observacion_visual": "Vivienda en serie de baja altura muy homogénea, sin densificación visible ni áreas verdes relevantes. El entorno cambió poco entre 2014 y 2026.", "puntaje_visual": 2, "abc1c2_barrio_pct": 35.5618, "abc1c2_control_pct": 48.0241, "abc1c2_dif_pp": -12.4623, "ismt_barrio": 0.6039, "ismt_control": 0.6459, "ismt_dif": -0.042, "did_pp": 8.5098, "did_previo_pp": 3.7041}, {"id": "norte", "nombre": "Mallplaza Norte", "ciudad": "Santiago", "comuna": "Huechuraba", "zona": "Santiago", "anio": 2003, "anios": 23, "nota": "", "emplazamiento": "Periferia en expansión", "observacion_visual": "Mezcla de vivienda social, comercio de gran escala y paños agrícolas que siguen vacíos al poniente. La autopista Vespucio Norte corta el barrio en dos.", "puntaje_visual": 2, "abc1c2_barrio_pct": 42.7947, "abc1c2_control_pct": 35.6128, "abc1c2_dif_pp": 7.1819, "ismt_barrio": 0.6191, "ismt_control": 0.5826, "ismt_dif": 0.0365, "did_pp": 3.2012, "did_previo_pp": 0.0191}, {"id": "alameda", "nombre": "Mallplaza Alameda", "ciudad": "Santiago", "comuna": "Estación Central", "zona": "Santiago", "anio": 2008, "anios": 18, "nota": "", "emplazamiento": "Pericentral", "observacion_visual": "Junto a la Estación Central. Entre 2014 y 2026 se levantaron torres de alta densidad al surponiente: más densidad, pero de calidad urbana muy discutida.", "puntaje_visual": 3, "abc1c2_barrio_pct": 29.7205, "abc1c2_control_pct": 36.3075, "abc1c2_dif_pp": -6.587, "ismt_barrio": 0.5818, "ismt_control": 0.5975, "ismt_dif": -0.0157, "did_pp": 0.8979, "did_previo_pp": 0.58}, {"id": "sur", "nombre": "Mallplaza Sur", "ciudad": "Santiago", "comuna": "San Bernardo", "zona": "Santiago", "anio": 2008, "anios": 18, "nota": "", "emplazamiento": "Periferia rural-urbana", "observacion_visual": "Borde rural: a 18 años de la apertura siguen existiendo paños agrícolas dentro del radio. Crecieron bodegas al poniente de la autopista y algo de vivienda.", "puntaje_visual": 2, "abc1c2_barrio_pct": 17.0178, "abc1c2_control_pct": 37.4992, "abc1c2_dif_pp": -20.4814, "ismt_barrio": 0.5352, "ismt_control": 0.6011, "ismt_dif": -0.0659, "did_pp": 2.8305, "did_previo_pp": 1.3664}, {"id": "egana", "nombre": "Mallplaza Egaña", "ciudad": "Santiago", "comuna": "La Reina", "zona": "Santiago", "anio": 2013, "anios": 13, "nota": "Límite La Reina/Ñuñoa/Peñalolén", "emplazamiento": "Pericentral consolidado", "observacion_visual": "Barrio residencial consolidado de nivel medio-alto (La Reina y Ñuñoa), muy arborizado, con edificios de altura media sobre Larraín y Ossa.", "puntaje_visual": 5, "abc1c2_barrio_pct": 76.414, "abc1c2_control_pct": 59.3944, "abc1c2_dif_pp": 17.0196, "ismt_barrio": 0.7474, "ismt_control": 0.6807, "ismt_dif": 0.0667, "did_pp": -0.3718, "did_previo_pp": -0.0011}, {"id": "losdominicos", "nombre": "Mallplaza Los Dominicos", "ciudad": "Santiago", "comuna": "Las Condes", "zona": "Santiago", "anio": 2017, "anios": 9, "nota": "", "emplazamiento": "Pericentral consolidado", "observacion_visual": "Barrio residencial de altos ingresos (Las Condes) con casas, condominios y mucho arbolado. El mall se instaló en un entorno que ya estaba consolidado.", "puntaje_visual": 5, "abc1c2_barrio_pct": 62.8702, "abc1c2_control_pct": 77.307, "abc1c2_dif_pp": -14.4368, "ismt_barrio": 0.693, "ismt_control": 0.7594, "ismt_dif": -0.0664, "did_pp": 0.1168, "did_previo_pp": -1.091}];
+const GROUPS = [{"grupo": "Antiguos · 1990–1999", "n": 6, "malls": "Vespucio, Oeste, Trébol, La Serena, Tobalaba, Iquique", "abc1c2_dif_pp": 6.998, "ismt_dif": 0.034, "puntaje_visual": 3.0, "did_pp": 3.663}, {"grupo": "Intermedios · 2002–2008", "n": 6, "malls": "Calama, Los Ángeles, Norte, Antofagasta, Alameda, Sur", "abc1c2_dif_pp": -0.15, "ismt_dif": 0.003, "puntaje_visual": 2.5, "did_pp": 0.964}, {"grupo": "Recientes · 2012–2018", "n": 5, "malls": "Premium Outlets Concepción, Egaña, Copiapó, Los Dominicos, Arica", "abc1c2_dif_pp": -0.252, "ismt_dif": -0.004, "puntaje_visual": 3.8, "did_pp": 0.212}];
+const fmt = (v, d = 1, sign = true) => (v == null || isNaN(v)) ? "s/d" : ((sign && v > 0 ? "+" : "") + v.toLocaleString("es-CL", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const cls = v => v > 0.5 ? "pos" : (v < -0.5 ? "neg" : "");
+const short = { vespucio: "Vespucio", oeste: "Oeste", trebol: "Trébol", tobalaba: "Tobalaba", laserena: "La Serena", iquique: "Iquique", calama: "Calama",
+  losangeles: "Los Ángeles", norte: "Norte", antofagasta: "Antofagasta", alameda: "Alameda", sur: "Sur", biobio: "Biobío", egana: "Egaña",
+  copiapo: "Copiapó", losdominicos: "Los Dominicos", arica: "Arica" };
+
+function scatter(el, { y, yLabel, yUnit, labels, isNA }) {
+  const W = 960, H = 380, m = { l: 58, r: 20, t: 16, b: 46 };
+  const xs = DATA.map(d => d.anios), ys = DATA.map(d => d[y]).filter(v => v != null);
+  const x0 = 5, x1 = 40;
+  let y0 = Math.floor(Math.min(...ys, 0) / 5) * 5, y1 = Math.ceil(Math.max(...ys, 0) / 5) * 5;
+  const X = v => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+  const step = (y1 - y0) > 30 ? 10 : 5;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for (let v = y0; v <= y1; v += step) s += `<line class="grid-line" x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${v}</text>`;
+  for (let v = 5; v <= 40; v += 5) s += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${v}</text>`;
+  s += `<line class="zero-line" x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}"/>`;
+  s += `<text class="axis-title" x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">Años de funcionamiento (a 2026)</text>`;
+  s += `<text class="axis-title" transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">${yLabel}</text>`;
+  DATA.forEach((d, i) => {
+    const v = d[y]; if (v == null) return;
+    const na = isNA && isNA(d), cx = X(d.anios), cy = Y(v), c = na ? "na" : (d.zona === "Regiones" ? "reg" : "stg");
+    const shape = d.zona === "Regiones" || na
+      ? `<circle class="pt ${c}" cx="${cx}" cy="${cy}" r="7" tabindex="0" data-i="${i}"/>`
+      : `<rect class="pt ${c}" x="${cx - 6.5}" y="${cy - 6.5}" width="13" height="13" rx="1.5" tabindex="0" data-i="${i}"/>`;
+    s += shape;
+    const pos = labels[d.id];
+    if (pos) {
+      const [dx, dy, a] = { r: [11, 4, "start"], l: [-11, 4, "end"], t: [0, -12, "middle"], b: [0, 20, "middle"] }[pos];
+      s += `<text class="lbl" x="${cx + dx}" y="${cy + dy}" text-anchor="${a}">${short[d.id]}</text>`;
+    }
+  });
+  s += `</svg><div class="tip" hidden></div>`;
+  el.innerHTML = s;
+  const tip = el.querySelector(".tip");
+  const show = e => {
+    const d = DATA[+e.target.dataset.i]; const r = el.getBoundingClientRect(), b = e.target.getBoundingClientRect();
+    tip.innerHTML = `<strong>${d.nombre}</strong><br>${d.ciudad} · abrió ${d.anio}<br>${yUnit}: ${fmt(d[y])}` + (isNA && isNA(d) ? "<br>(apertura muy cercana a 2020)" : "");
+    tip.hidden = false;
+    let left = b.left - r.left + 14, top = b.top - r.top - 10;
+    if (left > r.width - 270) left = b.left - r.left - 270;
+    tip.style.left = Math.max(4, left) + "px"; tip.style.top = Math.max(4, top) + "px";
+  };
+  el.querySelectorAll(".pt").forEach(p => { p.addEventListener("mouseenter", show); p.addEventListener("focus", show);
+    p.addEventListener("mouseleave", () => tip.hidden = true); p.addEventListener("blur", () => tip.hidden = true); });
+}
+scatter(document.getElementById("chart-ses"), { y: "abc1c2_dif_pp", yLabel: "Ventaja ABC1+C2 (pp)", yUnit: "Ventaja ABC1+C2",
+  labels: { vespucio: "l", oeste: "r", tobalaba: "r", antofagasta: "r", sur: "r", egana: "r", losdominicos: "r", iquique: "r", biobio: "r",
+            trebol: "t", laserena: "b", calama: "r", losangeles: "l", copiapo: "t", arica: "l", norte: "r", alameda: "l" } });
+scatter(document.getElementById("chart-did"), { y: "did_pp", yLabel: "Construcción adicional (pp)", yUnit: "Construcción adicional (pp)",
+  labels: { tobalaba: "r", oeste: "r", iquique: "r", trebol: "r", norte: "r", sur: "l", losangeles: "l", arica: "b", losdominicos: "t",
+            vespucio: "l", laserena: "t", calama: "b", antofagasta: "r", copiapo: "t", biobio: "b", egana: "l", alameda: "l" }, isNA: d => d.anio > 2014 });
+
+document.getElementById("groups").innerHTML = GROUPS.map(g => `
+  <div class="group"><h3>${g.grupo}</h3><span class="mono" style="color:var(--ink-3);font-size:.8rem">${g.n} malls · ${g.malls}</span>
+  <dl><dt>Ventaja ABC1+C2 del barrio</dt><dd class="${cls(g.abc1c2_dif_pp)}">${fmt(g.abc1c2_dif_pp)} pp</dd>
+  <dt>Diferencia ISMT barrio − ciudad</dt><dd>${fmt(g.ismt_dif, 3)}</dd>
+  <dt>Construcción adicional</dt><dd>${fmt(g.did_pp)} pp</dd>
+  <dt>Lectura visual</dt><dd>${fmt(g.puntaje_visual, 1, false)} / 5</dd></dl></div>`).join("");
+
+const tbl = document.getElementById("tabla");
+let rows = `<thead><tr><th>Mall</th><th>Ciudad</th><th class="n">Apertura</th><th>Ubicación</th><th class="n">ABC1+C2 barrio</th><th class="n">ABC1+C2 ciudad</th><th class="n">Ventaja (pp)</th><th class="n">ISMT barrio / ciudad</th><th class="n">Constr. adicional (pp)</th><th class="n">Visual</th></tr></thead><tbody>`;
+for (const z of ["Regiones", "Santiago"]) {
+  rows += `<tr class="sep"><td colspan="10">${z === "Regiones" ? "Regiones" : "Gran Santiago"}</td></tr>`;
+  DATA.filter(d => d.zona === z).forEach(d => {
+    rows += `<tr><td style="white-space:nowrap"><span class="dot ${z === "Regiones" ? "reg" : "stg"}"></span>${short[d.id]}</td><td>${d.ciudad}</td><td class="n">${d.anio}</td><td>${d.emplazamiento}</td>
+    <td class="n">${fmt(d.abc1c2_barrio_pct, 0, false)}%</td><td class="n">${fmt(d.abc1c2_control_pct, 0, false)}%</td><td class="n ${cls(d.abc1c2_dif_pp)}">${fmt(d.abc1c2_dif_pp)}</td>
+    <td class="n">${fmt(d.ismt_barrio, 2, false)} / ${fmt(d.ismt_control, 2, false)}</td>
+    <td class="n ${d.anio > 2014 ? "" : cls(d.did_pp)}">${d.anio > 2014 ? "s/d" : fmt(d.did_pp)}</td><td class="n">${d.puntaje_visual}</td></tr>`;
+  });
+}
+tbl.innerHTML = rows + "</tbody>";
+
+function gallery(f) {
+  const list = DATA.filter(d => f === "todos" || d.zona === f);
+  document.getElementById("gallery").innerHTML = list.map(d => `
+  <article class="card">
+    <img src="imagenes/${d.id}_comparacion.jpg" alt="Imagen satelital del entorno de ${d.nombre}: archivo 2014 a la izquierda e imagen actual a la derecha, con círculo de 1 km" loading="lazy" width="1410" height="700">
+    <div class="body">
+      <div class="title-row"><h3>${d.nombre}</h3><span class="year">${d.ciudad} · ${d.anio} · ${d.anios} años</span></div>
+      <div class="chips"><span class="chip">${d.emplazamiento}</span><span class="chip">Comuna de ${d.comuna}</span>${d.nota ? `<span class="chip">${d.nota}</span>` : ""}</div>
+      <div class="kv">
+        <span>Hogares ABC1+C2, barrio vs. ciudad</span><span>${fmt(d.abc1c2_barrio_pct, 0, false)}% vs ${fmt(d.abc1c2_control_pct, 0, false)}%</span>
+        <span>Construcción adicional desde la apertura</span><span>${d.anio > 2014 ? "s/d" : fmt(d.did_pp) + " pp"}</span>
+        <span>Lectura visual del entorno</span><span><span class="score" aria-hidden="true">${"●".repeat(d.puntaje_visual)}${"○".repeat(5 - d.puntaje_visual)}</span> ${d.puntaje_visual}/5</span>
+      </div>
+      <p class="obs">${d.observacion_visual}</p>
+    </div>
+  </article>`).join("");
+}
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(o => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+  gallery(b.dataset.f);
+}));
+gallery("Regiones");
+</script>
+
+</body>
+</html>

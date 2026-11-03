@@ -2,7 +2,7 @@
 
 Investigación sobre los **17 Mall Plaza de Chile** (la cadena no tiene 30), con foco en los 9 de regiones. Para cada mall se reunió el año de apertura, imágenes satelitales del entorno (2014 y 2026) y tres mediciones del barrio, para probar la hipótesis de que los malls son agentes potenciadores de su barrio.
 
-**Reporte completo:** [`reporte.html`](reporte.html) (abrirlo en el navegador desde la raíz del repositorio para que carguen las imágenes).
+**Versión web pública:** https://raw.githack.com/Sergio123Kaiken/Investigacion-mapa/ccr-28af53ad-1jmech/index.html (portada con los dos informes: `index.html`, `informe-mall-plaza.html`, `informe-concepcion.html`, generados con `scripts/generar_web.py`).
 
 ## Respuesta corta
 
