@@ -65,3 +65,16 @@ python3 scripts/ghsl_series.py            # serie GHSL 1975-2020 (descarga ~700 
 python3 scripts/analizar.py               # indicadores y correlaciones
 python3 scripts/generar_reporte.py        # reporte.html
 ```
+
+## Profundización: Mallplaza Concepción (ex Mirador Biobío)
+
+[`concepcion.html`](concepcion.html) analiza si el entorno del Mallplaza Premium Outlets Concepción seguirá mejorando: serie de imágenes 2014–2026, Censo 2017 vs 2024 por manzana, zonificación del Plan Seccional Ribera Norte, suelo disponible y proyectos en curso. Datos en `concepcion/data/`, imágenes en `concepcion/imagenes/`.
+
+```bash
+python3 scripts/concepcion_imagenes.py   # serie Esri Wayback 2014/2018/2022/2026
+python3 scripts/concepcion_censo.py      # manzanas Censo 2017 y 2024 alrededor del mall
+python3 scripts/concepcion_analisis.py   # indicadores por anillo y comuna
+python3 scripts/concepcion_mapas.py      # zonificación, suelo disponible, escolaridad
+python3 scripts/concepcion_sectores.py   # lado río vs lado centro de la línea férrea
+python3 scripts/generar_concepcion.py    # concepcion.html
+```

@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "descripcion": "Paño entre el mall y la Costanera, de tierra y usado como estacionamiento",
+  "lat": -36.83089,
+  "lon": -73.06597,
+  "zona_prc": "Z-2.2 Pieza borde río"
+ },
+ {
+  "n": 2,
+  "descripcion": "Sitio junto a la rotonda, ocupado por un circo en 2026",
+  "lat": -36.83162,
+  "lon": -73.06479,
+  "zona_prc": "Z-2.2 Pieza borde río"
+ },
+ {
+  "n": 3,
+  "descripcion": "Obra en construcción al oriente de las torres nuevas de la explanada",
+  "lat": -36.8317,
+  "lon": -73.06087,
+  "zona_prc": "Z-2.2 Pieza borde río"
+ },
+ {
+  "n": 4,
+  "descripcion": "Terreno despejado dentro del sector de vivienda de radicación",
+  "lat": -36.83432,
+  "lon": -73.06125,
+  "zona_prc": "Z-6.1 Pieza de vivienda de radicación"
+ },
+ {
+  "n": 5,
+  "descripcion": "Paño con vegetación sin edificar en el sector de tejido intermedio",
+  "lat": -36.83454,
+  "lon": -73.05867,
+  "zona_prc": "Z-4.1 Pieza de tejido intermedio"
+ },
+ {
+  "n": 6,
+  "descripcion": "Sitio eriazo al otro lado de la línea férrea, junto a torres del centro",
+  "lat": -36.82749,
+  "lon": -73.06082,
+  "zona_prc": "Z-1.2 Pieza de ensanche"
+ }
+]
